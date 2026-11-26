@@ -37,13 +37,8 @@ jobs:
             banking-bom/pom.xml
             ${{ matrix.service }}/pom.xml
 
-      # setup-java only caches ~/.m2/repository. Also cache the Maven distributions downloaded by mvnw
-      # (~/.m2/wrapper), so each job does not fetch them from Maven Central again (HTTP 429 seen on 2026-11-26).
-      - name: Cache Maven wrapper distributions
-        uses: actions/cache@v5
-        with:
-          path: ~/.m2/wrapper
-          key: ${{ runner.os }}-maven-wrapper-${{ hashFiles('**/.mvn/wrapper/maven-wrapper.properties') }}
+      # Note: `cache: maven` also caches the mvnw distributions (~/.m2/wrapper). Every mvnw uses the same
+      # Maven version (3.9.12), so that single cache entry is enough for all jobs.
 
       # Services inherit from banking-bom (relativePath); install it first.
       - name: Install banking-bom parent POM
