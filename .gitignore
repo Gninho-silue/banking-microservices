@@ -37,3 +37,6 @@ docker-compose/**/.data/
 **/target/
 .env
 *.log
+
+### Personal notes (never commit) ###
+/INTERVIEW_NOTES.md
